@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trump Ultimatum Countdown</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            text-align: center;
+            max-width: 800px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #e94560;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+        }
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .time-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px 40px;
+            min-width: 120px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .time-value {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #e94560;
+            line-height: 1;
+        }
+        .time-label {
+            font-size: 1rem;
+            color: #a0a0a0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+        .deadline-info {
+            background: rgba(233, 69, 96, 0.2);
+            border: 1px solid #e94560;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .deadline-info h3 {
+            color: #e94560;
+            margin-bottom: 10px;
+        }
+        .expired {
+            color: #ff6b6b;
+            font-size: 3rem;
+            font-weight: bold;
+            display: none;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .time-value { font-size: 2.5rem; }
+            .time-box { padding: 20px 25px; min-width: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⏰ Ultimatum Countdown</h1>
+        <p class="subtitle">Trump's 48-Hour Ultimatum to Iran</p>
+        
+        <div class="countdown" id="countdown">
+            <div class="time-box">
+                <div class="time-value" id="days">00</div>
+                <div class="time-label">Days</div>
+            </div>
+            <div class="time-box">
+                <div class="time-value" id="hours">00</div>
+                <div class="time-label">Hours</div>
+            </div>
+            <div class="time-box">
+                <div class="time-value" id="minutes">00</div>
+                <div class="time-label">Minutes</div>
+            </div>
+            <div class="time-box">
+                <div class="time-value" id="seconds">00</div>
+                <div class="time-label">Seconds</div>
+            </div>
+        </div>
+        
+        <div class="expired" id="expired">⏰ TIME'S UP</div>
+        
+        <div class="deadline-info">
+            <h3>🎯 Deadline</h3>
+            <p>Started: March 22, 2026 at 10:44 AM EST</p>
+            <p>Ends: March 24, 2026 at 10:44 AM EST</p>
+        </div>
+    </div>
+
+    <script>
+        // Target date: March 22, 2026 10:44 AM EST (UTC-5)
+        // Converted to UTC: March 22, 2026 3:44 PM UTC
+        const startTime = new Date('2026-03-22T15:44:00Z');
+        const deadline = new Date(startTime.getTime() + (48 * 60 * 60 * 1000));
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = deadline - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdown').style.display = 'none';
+                document.getElementById('expired').style.display = 'block';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
